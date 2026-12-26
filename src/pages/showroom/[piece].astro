@@ -30,8 +30,8 @@ const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['
   fond="citron"
 >
   <Bloc couleur="citron" plat class="fiche">
-    <Piece fichier={grande} alt={p.description} tel={place(grande, [195, 500, 500, 350], 5)} ordi={place(grande, [330, 660, 960, 700], -6)} vite />
-    <p class="pose aph-etiquette aph-etiquette--orange" style="--x:16;--y:655;--X:480;--Y:900">{p.etiquette}</p>
+    <Piece fichier={grande} alt={p.description} tel={place(grande, [195, 500, 500, 350], 5)} ordi={place(grande, [350, 520, 860, 580], -6)} vite />
+    <p class="pose aph-etiquette aph-etiquette--orange" style="--x:16;--y:655;--X:480;--Y:715">{p.etiquette}</p>
     <div class="colonne">
       <h1 class="aph-titre">{p.titre[0]}<br /><em>{p.titre[1]}</em></h1>
       <p class="texte phrase">{p.phrase}</p>
@@ -104,8 +104,8 @@ const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['
   }
   @media (min-width: 900px) {
     .fiche {
-      min-height: calc(1202 * var(--u));
-      padding: calc(250 * var(--u)) var(--marge) calc(230 * var(--u)) calc(810 * var(--u));
+      min-height: calc(1040 * var(--u));
+      padding: calc(190 * var(--u)) var(--marge) calc(230 * var(--u)) calc(var(--bord) + 810 * var(--u));
     }
     .fiche .aph-titre {
       --t: 150;

@@ -30,7 +30,7 @@ Fabienne, la potière, n'est pas informaticienne. Phrases courtes, mots de tous 
 3. Vérifie la page, puis montre l'aperçu.
 
 ## Mise en page
-Téléphone jusqu'à 899 px, ordinateur à partir de 900 px. Les nombres viennent des maquettes, dessinées en 390 et en 1440 de large : `calc(N * var(--u))` vaut N pixels de maquette.
+Téléphone jusqu'à 899 px, ordinateur à partir de 900 px. Les nombres viennent des maquettes, dessinées en 390 et en 1440 de large : `calc(N * var(--u))` vaut N pixels de maquette. Sur ordinateur, la maquette est réduite à 80 % et centrée (`--bord` est l’espace de chaque côté) : le titre, la photo et le bouton du haut de page doivent tenir dans un écran de 1366 x 650.
 
 ## Formulaire
 Variables à saisir dans Vercel par Fabienne elle-même : `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`. Sans elles, le formulaire affiche le numéro de téléphone.

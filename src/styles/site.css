@@ -347,7 +347,7 @@ a.pose.piece img {
 }
 @media (min-width: 900px) {
   .pose {
-    left: calc(var(--X) * var(--u));
+    left: calc(var(--bord) + var(--X) * var(--u));
     top: calc(var(--Y) * var(--u));
   }
   .pose.piece {
@@ -551,7 +551,7 @@ a.pose.piece img {
 }
 @media (min-width: 900px) {
   .lecture {
-    padding-top: calc(240 * var(--u));
+    padding-top: calc(190 * var(--u));
   }
   .lecture .prose {
     font-size: max(18px, calc(21 * var(--u)));

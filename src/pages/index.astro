@@ -34,14 +34,14 @@ const entreprise = {
 
   <Bloc couleur="orange" plat class="une">
     <Piece fichier="pieces/main-a-sel-bleue.webp" alt="Main à sel bleue posée sur un billot de bois" tel={[92, 440, 430]} vite />
-    <Piece fichier="pieces/pot-a-oignons-2.webp" alt="Pot à oignons bleu percé de trous, son couvercle posé contre lui" ordi={[786, 190, 830]} vite />
+    <Piece fichier="pieces/pot-a-oignons-2.webp" alt="Pot à oignons bleu percé de trous, son couvercle posé contre lui" ordi={[800, 150, 600]} vite />
     <div class="colonne">
       <h1 class="aph-titre">À votre<br />tour de<br /><em class="blanc">créer !</em></h1>
       <p class="moi">Moi, c’est Fabienne. Je suis potière<span class="ordi"> à Ham-sous-Varsberg</span>.</p>
     </div>
     <p class="pose aph-etiquette tel" style="--x:16;--y:640">Main à sel.<br />12 cm en vrai.</p>
-    <p class="pose aph-etiquette ordi" style="--X:1160;--Y:838">Pot à oignons.<br />17,5 cm en vrai.</p>
-    <a class="pose aph-bouton venir" style="--x:0;--y:792;--X:420;--Y:846" href="/ateliers">Je viens à l’atelier</a>
+    <p class="pose aph-etiquette ordi" style="--X:1170;--Y:600">Pot à oignons.<br />17,5 cm en vrai.</p>
+    <a class="pose aph-bouton venir" style="--x:0;--y:792;--X:450;--Y:680" href="/ateliers">Je viens à l’atelier</a>
   </Bloc>
 
   <Bloc couleur="petrole" class="ateliers">
@@ -179,17 +179,17 @@ const entreprise = {
 
   @media (min-width: 900px) {
     .une {
-      min-height: calc(1152 * var(--u));
-      padding-top: calc(238 * var(--u));
+      min-height: calc(985 * var(--u));
+      padding-top: calc(206 * var(--u));
     }
     .une .aph-titre {
-      --t: 216;
+      --t: 172;
       --penche: -4deg;
       line-height: 0.82;
     }
     .moi {
-      width: calc(330 * var(--u));
-      margin-top: calc(77 * var(--u));
+      width: calc(390 * var(--u));
+      margin-top: calc(46 * var(--u));
       font-size: max(17px, calc(26 * var(--u)));
     }
     .venir,
@@ -247,7 +247,7 @@ const entreprise = {
     }
     .creations {
       min-height: calc(872 * var(--u));
-      padding: calc(196 * var(--u)) var(--marge) calc(210 * var(--u)) calc(640 * var(--u));
+      padding: calc(196 * var(--u)) var(--marge) calc(210 * var(--u)) calc(var(--bord) + 640 * var(--u));
     }
     .creations .aph-titre {
       --t: 136;

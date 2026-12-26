@@ -17,8 +17,10 @@
   --font-titre: 'Savate Variable', 'Savate', 'Arial Black', sans-serif;
   --font-texte: 'Hanken Grotesk Variable', 'Hanken Grotesk', Verdana, sans-serif;
 
-  /* Unité des maquettes : 1 px dessiné sur 390 (téléphone) ou sur 1440 (ordinateur). */
+  /* Unité des maquettes : 1 px dessiné sur 390 (téléphone) ou sur 1440 (ordinateur).
+     Sur ordinateur, la maquette est réduite à 80 % de l'écran et centrée : --bord est l'espace de chaque côté. */
   --u: calc(100cqw / 390);
+  --bord: 0px;
   --texte: clamp(17px, 19 * var(--u), 26px);
   --petit: clamp(17px, 18 * var(--u), 24px);
   --marge: calc(20 * var(--u));
@@ -27,10 +29,11 @@
 }
 @media (min-width: 900px) {
   :root {
-    --u: calc(100cqw / 1440);
+    --u: max(100cqw / 1800, min(100cqw / 1440, 0.76px));
+    --bord: calc((100cqw - 1440 * var(--u)) / 2);
     --texte: max(17px, calc(25 * var(--u)));
     --petit: max(17px, calc(21 * var(--u)));
-    --marge: calc(56 * var(--u));
+    --marge: calc(var(--bord) + 56 * var(--u));
     --trait: max(3px, calc(4 * var(--u)));
     --vague: calc(192 * var(--u));
   }

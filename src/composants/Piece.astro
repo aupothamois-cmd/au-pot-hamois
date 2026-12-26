@@ -8,7 +8,7 @@ const image = photo(fichier);
 const [x, y, l, r = 0] = tel ?? [0, 0, 0];
 const [X, Y, L, R = 0] = ordi ?? [0, 0, 0];
 const largeurs = [320, 480, 720, 1000, 1400].filter((n) => n < image.width).concat(image.width);
-const tailles = [ordi && `(min-width: 900px) ${Math.round(L / 14.4)}vw`, tel ? `${Math.round(l / 3.9)}vw` : '1px']
+const tailles = [ordi && `(min-width: 1100px) ${Math.round(L / 18)}vw, (min-width: 900px) ${Math.round(L / 14.4)}vw`, tel ? `${Math.round(l / 3.9)}vw` : '1px']
   .filter(Boolean)
   .join(', ');
 const style = `--x:${x};--y:${y};--l:${l};--r:${r};--X:${X};--Y:${Y};--L:${L};--R:${R}`;

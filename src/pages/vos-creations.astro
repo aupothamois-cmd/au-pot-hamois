@@ -10,8 +10,8 @@ import Galerie from '../composants/Galerie.astro';
   fond="vert"
 >
   <Bloc couleur="vert" plat class="une">
-    <Piece fichier="pieces/hibou.webp" alt="Hibou en céramique aux paupières lourdes" tel={[130, 400, 300, -4]} ordi={[1010, 230, 430, 4]} vite />
-    <Piece fichier="pieces/mug-a-grands-yeux.webp" alt="Mug bleu à grands yeux et bouche orange, avec son petit bol" ordi={[640, 520, 420, -4]} />
+    <Piece fichier="pieces/hibou.webp" alt="Hibou en céramique aux paupières lourdes" tel={[130, 400, 300, -4]} ordi={[1010, 160, 400, 4]} vite />
+    <Piece fichier="pieces/mug-a-grands-yeux.webp" alt="Mug bleu à grands yeux et bouche orange, avec son petit bol" ordi={[640, 430, 400, -4]} />
     <div class="colonne">
       <h1 class="aph-titre">Vos œuvres<br /><em class="jaune">d’art.</em></h1>
       <p class="texte">Sorties de l’atelier, avec vos idées dedans. Moi, je n’aurais pas osé.</p>
@@ -61,8 +61,8 @@ import Galerie from '../composants/Galerie.astro';
   }
   @media (min-width: 900px) {
     .une {
-      min-height: calc(1060 * var(--u));
-      padding-top: calc(250 * var(--u));
+      min-height: calc(970 * var(--u));
+      padding-top: calc(190 * var(--u));
     }
     .une .aph-titre {
       --t: 168;
