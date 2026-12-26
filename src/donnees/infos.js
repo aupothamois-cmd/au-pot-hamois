@@ -36,10 +36,11 @@ export const contact = {
   instagram: 'https://www.instagram.com/aupothamois/',
 };
 
-// Mentions légales : à remplir avec Fabienne.
+// Mentions légales. Statut et SIRET : ceux du répertoire officiel des entreprises.
 export const legal = {
-  statut: '[à compléter]',
-  siret: '[à compléter]',
+  nom: 'Fabienne Comisso',
+  statut: 'Entrepreneur individuel (EI)',
+  siret: '843 302 480 00010',
   // Combien de temps Fabienne garde les mails reçus par le formulaire, par exemple 'un an au plus après le dernier message'.
   conservation: '[durée à compléter]',
 };

@@ -4,10 +4,10 @@ import { contact, legal } from '../donnees/infos.js';
 ---
 <Lecture titre="Mentions légales" description="Mentions légales du site Au Pot Hamois." haut="Mentions" bas="légales.">
   <h2>Éditeur du site</h2>
-  <p>Au Pot Hamois, atelier de poterie de Fabienne [nom à compléter].</p>
+  <p>Au Pot Hamois, atelier de poterie de {legal.nom}.</p>
   <p>Statut : {legal.statut}<br />SIRET : {legal.siret}</p>
   <p>{contact.rue}, {contact.ville}<br />{contact.telephone}<br /><a href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
-  <p>Responsable de la publication : Fabienne [nom à compléter].</p>
+  <p>Responsable de la publication : {legal.nom}.</p>
   <h2>Hébergeur</h2>
   <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. <a href="https://vercel.com">vercel.com</a></p>
   <h2>Photos et textes</h2>
