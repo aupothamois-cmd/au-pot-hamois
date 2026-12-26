@@ -41,7 +41,7 @@ const etapes = [
         <div><dt>Durée</dt><dd>{ateliers.duree}</dd></div>
         <div><dt>Groupe</dt><dd>{ateliers.groupe}</dd></div>
         <div><dt>Dates</dt><dd>{ateliers.dates}</dd></div>
-        <div><dt>Adresse</dt><dd>{contact.rue},<br />{contact.ville}</dd></div>
+        <div><dt>Adresse</dt><dd>{contact.rue},<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a></dd></div>
       </dl>
       <h3 class="sous-titre">Tarifs</h3>
       <dl class="traits tarifs">

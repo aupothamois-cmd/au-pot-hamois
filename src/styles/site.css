@@ -425,6 +425,10 @@ a.pose.piece img {
 }
 
 /* Pied de page */
+.numero {
+  font-weight: 700;
+  white-space: nowrap;
+}
 .telephone {
   display: inline-block;
   font: 900 calc(38 * var(--u)) / 1.1 var(--font-titre);

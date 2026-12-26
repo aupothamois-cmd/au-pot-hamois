@@ -24,7 +24,7 @@ const carte = `https://www.google.com/maps/search/?api=1&query=${encodeURICompon
     <Piece fichier="pieces/fleurs.webp" alt="Fleurs en céramique dans un vase orange" tel={[245, 150, 190, 5]} ordi={[900, 40, 460, 5]} />
     <div class="colonne">
       <h2 class="aph-titre" style="--penche:2deg">Trouvez-<br /><em class="jaune">moi !</em></h2>
-      <p class="texte">{contact.rue}<br />{contact.ville}</p>
+      <p class="texte">{contact.rue}<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a></p>
       <p class="texte">{contact.jours}, {contact.heures}<br /><a href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
       <a class="lien" href={carte}>Ouvrir la carte</a>
     </div>
