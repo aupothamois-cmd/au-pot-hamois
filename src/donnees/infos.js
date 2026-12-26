@@ -28,10 +28,10 @@ export const contact = {
   rue: '21 rue de Guerting',
   ville: '57880 Ham-sous-Varsberg',
   jours: 'Lundi, mercredi et vendredi',
-  heures: '9 h à 18 h',
+  heures: '14 h à 18 h',
   samedi: 'Samedi sur demande',
   // Les mêmes jours, en code, pour Google : Mo Tu We Th Fr Sa Su.
-  horairesGoogle: 'Mo,We,Fr 09:00-18:00',
+  horairesGoogle: 'Mo,We,Fr 14:00-18:00',
   facebook: 'https://www.facebook.com/aupothamois',
   instagram: 'https://www.instagram.com/aupothamois/',
 };
