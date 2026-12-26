@@ -493,6 +493,9 @@ a.pose.piece img {
   .pied .rang img {
     width: calc(164 * var(--u));
   }
+  .pied .rang p {
+    white-space: nowrap;
+  }
   .pied .reseaux {
     margin: 0 0 0 auto;
     font-weight: 700;

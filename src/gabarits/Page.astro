@@ -86,7 +86,7 @@ const actuelle = (lien) => (chemin === lien ? 'page' : chemin.startsWith(`${lien
       <div class="rang ordi">
         <img src="/logo/logo-blanc.svg" alt="" width="164" height="116" loading="lazy" />
         <p>{contact.rue}<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a></p>
-        <p>{contact.jours}, {contact.heures}<br />{contact.samedi}<br /><a class="mail jaune" href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
+        <p>{contact.jours}<br />{contact.heures}. {contact.samedi}<br /><a class="mail jaune" href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
         <ul class="liens reseaux" role="list">
           <li><a href={contact.facebook}>Facebook</a></li>
           <li><a href={contact.instagram}>Instagram</a></li>
