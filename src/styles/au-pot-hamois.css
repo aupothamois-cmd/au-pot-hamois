@@ -1,0 +1,210 @@
+/* Design system « Au Pot Hamois » : couleurs, polices, découpes.
+   Ne pas changer les couleurs, les polices ni les découpes (clip-path) sans l'accord de Fabienne. */
+
+@import '@fontsource-variable/savate/wght.css';
+@import '@fontsource-variable/savate/wght-italic.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+:root {
+  --citron: #f2cb1d;
+  --orange: #ee5a1c;
+  --vert: #1c6a53;
+  --petrole: #0b4460;
+  --gres: #ddcba6;
+  --billot: #5a3d25;
+  --noir: #01141a;
+  --blanc: #ffffff;
+  --font-titre: 'Savate Variable', 'Savate', 'Arial Black', sans-serif;
+  --font-texte: 'Hanken Grotesk Variable', 'Hanken Grotesk', Verdana, sans-serif;
+
+  /* Unité des maquettes : 1 px dessiné sur 390 (téléphone) ou sur 1440 (ordinateur). */
+  --u: calc(100cqw / 390);
+  --texte: clamp(17px, 19 * var(--u), 26px);
+  --petit: clamp(17px, 18 * var(--u), 24px);
+  --marge: calc(20 * var(--u));
+  --trait: max(3px, calc(3 * var(--u)));
+  --vague: calc(75 * var(--u));
+}
+@media (min-width: 900px) {
+  :root {
+    --u: calc(100cqw / 1440);
+    --texte: max(17px, calc(25 * var(--u)));
+    --petit: max(17px, calc(21 * var(--u)));
+    --marge: calc(56 * var(--u));
+    --trait: max(3px, calc(4 * var(--u)));
+    --vague: calc(192 * var(--u));
+  }
+}
+
+/* Boutons */
+.aph-bouton {
+  display: inline-block;
+  padding: 0.95em 1.7em 1em;
+  border: 0;
+  background: var(--noir);
+  color: var(--blanc);
+  clip-path: polygon(2% 6%, 100% 0, 97% 94%, 0 100%);
+  font: 800 clamp(18px, 20 * var(--u), 27px) / 1.3 var(--font-texte);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.aph-bouton:hover {
+  background: var(--petrole);
+  color: var(--blanc);
+  clip-path: polygon(0 6%, 98% 0, 100% 94%, 2% 100%);
+}
+.aph-bouton:disabled {
+  background: var(--gres);
+  color: var(--noir);
+  cursor: default;
+}
+.aph-bouton--citron,
+.aph-bouton--citron:hover {
+  background: var(--citron);
+  color: var(--noir);
+}
+.aph-bouton--bord {
+  clip-path: polygon(0 0, 98% 7%, 100% 90%, 0 100%);
+}
+
+/* Le contour est coupé par la découpe : on souligne, et on trace un cadre à l'intérieur. */
+.aph-bouton:focus-visible,
+.aph-menu a:focus-visible,
+.bandes a:focus-visible,
+.menu-bouton:focus-visible {
+  text-decoration: underline 4px;
+  text-underline-offset: 6px;
+  outline: 3px solid currentColor;
+  outline-offset: -9px;
+}
+
+/* Menu ordinateur : quatre bandes qui pendent du haut */
+.aph-menu {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  font: 900 max(19px, calc(30 * var(--u))) / 1 var(--font-titre);
+  letter-spacing: -0.02em;
+}
+.aph-menu a {
+  padding: calc(40 * var(--u)) calc(34 * var(--u)) calc(26 * var(--u));
+  margin-left: calc(-8 * var(--u));
+  color: var(--blanc);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: padding 0.25s ease-out;
+}
+.aph-menu a:nth-child(1) {
+  background: var(--petrole);
+  clip-path: polygon(0 0, 100% 0, 97% 92%, 4% 100%);
+}
+.aph-menu a:nth-child(2) {
+  background: var(--citron);
+  color: var(--noir);
+  padding-top: calc(56 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 90%);
+}
+.aph-menu a:nth-child(3) {
+  background: var(--vert);
+  padding-top: calc(36 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 2% 90%);
+}
+.aph-menu a:nth-child(4) {
+  background: var(--noir);
+  padding-top: calc(50 * var(--u));
+  padding-right: calc(60 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 4% 100%);
+}
+.aph-menu a:hover,
+.aph-menu a[aria-current] {
+  padding-top: calc(82 * var(--u));
+  font-style: italic;
+}
+/* Une bande de la même couleur que le fond passe en blanc. */
+.fond-petrole .aph-menu a:nth-child(1),
+.fond-citron .aph-menu a:nth-child(2),
+.fond-vert .aph-menu a:nth-child(3) {
+  background: var(--blanc);
+  color: var(--noir);
+}
+
+/* Titres */
+.aph-titre {
+  margin: 0;
+  font: 900 calc(var(--t, 62) * var(--u)) / 0.86 var(--font-titre);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  rotate: var(--penche, -2deg);
+  transform-origin: left center;
+}
+
+/* Étiquettes */
+.aph-etiquette {
+  display: inline-block;
+  margin: 0;
+  padding: 0.75em 1.2em 0.85em;
+  background: var(--citron);
+  color: var(--noir);
+  clip-path: polygon(3% 0, 97% 6%, 100% 92%, 0 100%);
+  rotate: 3deg;
+  font: 700 clamp(17px, 18 * var(--u), 25px) / 1.25 var(--font-texte);
+  white-space: nowrap;
+}
+.aph-etiquette--petrole {
+  background: var(--petrole);
+  color: var(--blanc);
+  clip-path: polygon(0 8%, 98% 0, 100% 100%, 3% 94%);
+  rotate: -2deg;
+}
+.aph-etiquette--orange {
+  background: var(--orange);
+}
+@media (min-width: 900px) {
+  .aph-bouton {
+    font-size: max(17px, calc(25 * var(--u)));
+  }
+  .aph-etiquette {
+    font-size: max(17px, calc(23 * var(--u)));
+  }
+}
+
+/* Champs de formulaire */
+.aph-champ {
+  color: var(--noir);
+}
+.aph-champ label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 800;
+}
+.aph-champ input,
+.aph-champ textarea {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  background: var(--blanc);
+  color: var(--noir);
+  border: var(--trait) solid var(--noir);
+  border-radius: 0;
+  font: inherit;
+}
+.aph-champ textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.aph-champ input:focus-visible,
+.aph-champ textarea:focus-visible {
+  outline: 5px solid var(--petrole);
+  outline-offset: 4px;
+}
+.aph-champ [aria-invalid='true'] {
+  border-width: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aph-menu a {
+    transition: none;
+  }
+}

@@ -1,0 +1,90 @@
+---
+import Page from '../gabarits/Page.astro';
+import Bloc from '../composants/Bloc.astro';
+import Piece from '../composants/Piece.astro';
+import Galerie from '../composants/Galerie.astro';
+---
+<Page
+  titre="Vos créations à l’atelier | Au Pot Hamois"
+  description="Les pièces créées pendant les ateliers de poterie de Fabienne, à Ham-sous-Varsberg : bols, animaux, fleurs, tasses et drôles d’idées."
+  fond="vert"
+>
+  <Bloc couleur="vert" plat class="une">
+    <Piece fichier="pieces/hibou.webp" alt="Hibou en céramique aux paupières lourdes" tel={[130, 400, 300, -4]} ordi={[1010, 230, 430, 4]} vite />
+    <Piece fichier="pieces/mug-a-grands-yeux.webp" alt="Mug bleu à grands yeux et bouche orange, avec son petit bol" ordi={[640, 520, 420, -4]} />
+    <div class="colonne">
+      <h1 class="aph-titre">Vos œuvres<br /><em class="jaune">d’art.</em></h1>
+      <p class="texte">Sorties de l’atelier, avec vos idées dedans. Moi, je n’aurais pas osé.</p>
+    </div>
+  </Bloc>
+
+  <Bloc couleur="gres" class="mur">
+    <Galerie dossier="vos-creations" alt="Création sortie de l’atelier" />
+  </Bloc>
+
+  <Bloc couleur="orange" retournee class="suite">
+    <Piece fichier="pieces/lapin.webp" alt="Lapin en céramique, une oreille en l’air" ordi={[1050, 170, 280, 5]} />
+    <div class="colonne">
+      <h2 class="aph-titre">Et la vôtre ?<br /><em class="blanc">Où est-elle ?</em></h2>
+      <p class="texte">Il reste de la place sur ce mur.</p>
+      <a class="aph-bouton" href="/ateliers">Je viens à l’atelier</a>
+    </div>
+  </Bloc>
+</Page>
+
+<style>
+  .une {
+    min-height: calc(800 * var(--u));
+    padding-top: calc(150 * var(--u));
+  }
+  .une .aph-titre {
+    --t: 65;
+    --penche: -3deg;
+  }
+  .une .texte {
+    max-width: calc(300 * var(--u));
+    margin-top: calc(30 * var(--u));
+  }
+  .mur {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(100 * var(--u));
+  }
+  .suite {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(50 * var(--u));
+  }
+  .suite .aph-titre {
+    --t: 55;
+  }
+  .suite .texte {
+    margin: calc(24 * var(--u)) 0;
+  }
+  @media (min-width: 900px) {
+    .une {
+      min-height: calc(1060 * var(--u));
+      padding-top: calc(250 * var(--u));
+    }
+    .une .aph-titre {
+      --t: 168;
+    }
+    .une .texte {
+      max-width: calc(480 * var(--u));
+      margin-top: calc(50 * var(--u));
+    }
+    .mur {
+      padding-top: calc(230 * var(--u));
+      padding-bottom: calc(230 * var(--u));
+    }
+    .suite {
+      min-height: calc(700 * var(--u));
+      padding-top: calc(210 * var(--u));
+      padding-bottom: calc(80 * var(--u));
+    }
+    .suite .aph-titre {
+      --t: 130;
+    }
+    .suite .texte {
+      margin: calc(40 * var(--u)) 0 calc(28 * var(--u));
+    }
+  }
+</style>

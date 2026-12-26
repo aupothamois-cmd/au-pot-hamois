@@ -1,0 +1,96 @@
+---
+import Page from '../gabarits/Page.astro';
+import Bloc from '../composants/Bloc.astro';
+import Piece from '../composants/Piece.astro';
+import Formulaire from '../composants/Formulaire.astro';
+import { contact } from '../donnees/infos.js';
+const carte = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contact.rue}, ${contact.ville}`)}`;
+---
+<Page
+  titre="Contact et réservation | Au Pot Hamois"
+  description="Réserver un atelier de poterie ou demander une pièce : écrivez à Fabienne ou appelez le 06 63 27 51 47. 21 rue de Guerting, Ham-sous-Varsberg."
+  fond="gres"
+>
+  <Bloc couleur="gres" plat class="ecrire">
+    <div class="colonne">
+      <h1 class="aph-titre">Écrivez-<br /><em>moi !</em></h1>
+      <p class="texte">Une place à l’atelier, une pièce qui vous plaît, une question ? C’est ici. Ou appelez, c’est encore plus simple.</p>
+      <a class="telephone" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a>
+    </div>
+    <Formulaire />
+  </Bloc>
+
+  <Bloc couleur="petrole" class="venir">
+    <Piece fichier="pieces/fleurs.webp" alt="Fleurs en céramique dans un vase orange" tel={[245, 150, 190, 5]} ordi={[900, 40, 460, 5]} />
+    <div class="colonne">
+      <h2 class="aph-titre" style="--penche:2deg">Trouvez-<br /><em class="jaune">moi !</em></h2>
+      <p class="texte">{contact.rue}<br />{contact.ville}</p>
+      <p class="texte">{contact.jours}, {contact.heures}<br /><a href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
+      <a class="lien" href={carte}>Ouvrir la carte</a>
+    </div>
+  </Bloc>
+</Page>
+
+<style>
+  .ecrire {
+    padding-top: calc(150 * var(--u));
+    padding-bottom: calc(110 * var(--u));
+  }
+  .ecrire .aph-titre {
+    --t: 84;
+    --penche: -3deg;
+  }
+  .ecrire .texte {
+    margin: calc(28 * var(--u)) 0 calc(14 * var(--u));
+  }
+  .ecrire .telephone {
+    margin-bottom: calc(26 * var(--u));
+    padding: 6px 0;
+  }
+  .venir {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(40 * var(--u));
+  }
+  .venir .aph-titre {
+    --t: 58;
+  }
+  .venir .texte {
+    margin-top: calc(24 * var(--u));
+  }
+  @media (max-width: 899.98px) {
+    .venir .aph-titre {
+      margin-bottom: calc(70 * var(--u));
+    }
+  }
+  @media (min-width: 900px) {
+    .ecrire {
+      display: grid;
+      grid-template-columns: 1fr calc(620 * var(--u));
+      gap: calc(100 * var(--u));
+      min-height: calc(1000 * var(--u));
+      padding-top: calc(250 * var(--u));
+      padding-bottom: calc(240 * var(--u));
+    }
+    .ecrire .formulaire {
+      align-content: start;
+    }
+    .ecrire .aph-titre {
+      --t: 168;
+    }
+    .ecrire .texte {
+      margin: calc(46 * var(--u)) 0 calc(20 * var(--u));
+    }
+    .ecrire .telephone {
+      font-size: calc(64 * var(--u));
+    }
+    .venir {
+      min-height: calc(720 * var(--u));
+      padding-top: calc(210 * var(--u));
+      padding-bottom: calc(80 * var(--u));
+    }
+    .venir .aph-titre {
+      --t: 136;
+      margin-bottom: calc(40 * var(--u));
+    }
+  }
+</style>

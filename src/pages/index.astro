@@ -1,0 +1,279 @@
+---
+import Page from '../gabarits/Page.astro';
+import Bloc from '../composants/Bloc.astro';
+import Piece from '../composants/Piece.astro';
+import Formulaire from '../composants/Formulaire.astro';
+import { ateliers, contact } from '../donnees/infos.js';
+
+const entreprise = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Au Pot Hamois',
+  description: 'Atelier de poterie de Fabienne à Ham-sous-Varsberg',
+  url: 'https://aupothamois.com',
+  image: 'https://aupothamois.com/partage.jpg',
+  telephone: contact.telephoneLien,
+  email: contact.mail,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: contact.rue,
+    postalCode: '57880',
+    addressLocality: 'Ham-sous-Varsberg',
+    addressCountry: 'FR',
+  },
+  openingHours: 'Mo-Fr 09:00-18:00',
+  sameAs: [contact.facebook, contact.instagram],
+};
+---
+<Page
+  titre="Au Pot Hamois, atelier de poterie à Ham-sous-Varsberg"
+  description="Fabienne, potière à Ham-sous-Varsberg, en Moselle. Ateliers de poterie pour adultes, enfants et débutants, et pièces en céramique faites à la main."
+  fond="orange"
+>
+  <script slot="tete" type="application/ld+json" set:html={JSON.stringify(entreprise)} />
+
+  <Bloc couleur="orange" plat class="une">
+    <Piece fichier="pieces/main-a-sel-bleue.webp" alt="Main à sel bleue posée sur un billot de bois" tel={[92, 440, 430]} vite />
+    <Piece fichier="pieces/pot-a-oignons-2.webp" alt="Pot à oignons bleu percé de trous, son couvercle posé contre lui" ordi={[786, 190, 830]} vite />
+    <div class="colonne">
+      <h1 class="aph-titre">À votre<br />tour de<br /><em class="blanc">créer !</em></h1>
+      <p class="moi">Moi, c’est Fabienne. Je suis potière<span class="ordi"> à Ham-sous-Varsberg</span>.</p>
+    </div>
+    <p class="pose aph-etiquette tel" style="--x:16;--y:640">Main à sel.<br />12 cm en vrai.</p>
+    <p class="pose aph-etiquette ordi" style="--X:1160;--Y:838">Pot à oignons.<br />17,5 cm en vrai.</p>
+    <a class="pose aph-bouton venir" style="--x:0;--y:792;--X:420;--Y:846" href="/ateliers">Je viens à l’atelier</a>
+  </Bloc>
+
+  <Bloc couleur="petrole" class="ateliers">
+    <Piece fichier="pieces/coupe-orange.webp" alt="Grande coupe orange au bord irrégulier" tel={[116, 748, 390, -3]} />
+    <Piece fichier="pieces/saladier-perce-orange.webp" alt="Saladier orange percé, posé sur un rondin" ordi={[-170, 270, 860, -3]} />
+    <div class="colonne droite">
+      <h2 class="aph-titre" style="--penche:2deg">Chez moi,<br />on met<br /><em class="jaune">les mains</em><br />dedans.</h2>
+      <p class="texte">Je vous montre, vous essayez. Ça part de travers ? Tant mieux. Ce sera votre bol, pas celui du voisin.</p>
+    </div>
+    <div class="colonne infos">
+      <dl class="traits">
+        <div><dt>Dates</dt><dd>{ateliers.dates}</dd></div>
+        <div><dt>Durée</dt><dd>{ateliers.duree}</dd></div>
+        <div><dt>Tarif</dt><dd>{ateliers.tarif}</dd></div>
+      </dl>
+      <a class="aph-bouton aph-bouton--citron" href="/contact">Je réserve</a>
+    </div>
+  </Bloc>
+
+  <Bloc couleur="citron" retournee class="showroom">
+    <Piece fichier="pieces/fleurs.webp" alt="Fleurs en céramique dans un vase orange" tel={[196, 276, 270, 5]} />
+    <Piece fichier="pieces/saladier-perce-gres.webp" alt="Saladier en grès percé de trous" tel={[-64, 460, 330]} />
+    <Piece fichier="pieces/pichet-bleu.webp" alt="Grand pichet bleu sur un billot de bois" ordi={[930, 96, 560, 4]} />
+    <Piece fichier="pieces/main-a-sel.webp" alt="Main à sel verte sur un billot de bois" ordi={[716, 610, 250]} />
+    <Piece fichier="pieces/saladier-bleu.webp" alt="Saladier bleu au bord ondulé" ordi={[-90, 620, 640, -2]} />
+    <div class="colonne">
+      <h2 class="aph-titre">Showroom<br /><em>en vrac.</em></h2>
+      <p class="texte">Ça s’empile, ça se cogne, ça déborde. Servez-vous des yeux.</p>
+    </div>
+    <p class="pose aph-etiquette aph-etiquette--petrole tel" style="--x:186;--y:660">Percé exprès.</p>
+    <p class="pose aph-etiquette aph-etiquette--petrole ordi" style="--X:400;--Y:780">Saladier. 28 cm,<br />à peu près rond.</p>
+    <a class="pose aph-bouton voir" style="--x:0;--y:768;--X:1040;--Y:890" href="/showroom">Voir le showroom</a>
+  </Bloc>
+
+  <Bloc couleur="vert" class="creations">
+    <Piece fichier="pieces/hibou.webp" alt="Hibou en céramique aux paupières lourdes" tel={[190, 212, 300, -4]} />
+    <Piece fichier="pieces/mug-a-grands-yeux.webp" alt="Mug bleu à grands yeux et bouche orange, avec son petit bol" ordi={[-40, 176, 640, -3]} />
+    <Piece fichier="pieces/lapin.webp" alt="Lapin en céramique, une oreille en l’air" ordi={[1096, 372, 290, 5]} />
+    <div class="colonne">
+      <h2 class="aph-titre" style="--penche:1.5deg">Vos œuvres<br /><em>d’art.</em></h2>
+      <p class="texte">Sorties de l’atelier, avec vos idées dedans. Moi, je n’aurais pas osé.</p>
+      <a class="lien" href="/vos-creations">Voir vos créations</a>
+    </div>
+  </Bloc>
+
+  <Bloc couleur="gres" retournee id="contact" class="ecrire">
+    <div>
+      <h2 class="aph-titre">Écrivez-<br class="ordi" /><em>moi !</em></h2>
+      <p class="texte ordi">Ou appelez, c’est encore plus simple.</p>
+      <a class="telephone ordi" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a>
+    </div>
+    <Formulaire />
+  </Bloc>
+</Page>
+
+<style>
+  .une {
+    min-height: calc(943 * var(--u));
+    padding-top: calc(146 * var(--u));
+    overflow: clip;
+  }
+  .une .aph-titre {
+    --t: 101;
+    --penche: -5deg;
+    line-height: 0.83;
+  }
+  .moi {
+    width: calc(150 * var(--u));
+    min-width: 7.6em;
+    margin-top: calc(31 * var(--u));
+    font-size: clamp(17px, 20 * var(--u), 30px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .venir {
+    z-index: 3;
+    padding-left: calc(20 * var(--u));
+    clip-path: polygon(0 0, 98% 7%, 100% 90%, 0 100%);
+  }
+  .ateliers {
+    min-height: calc(1033 * var(--u));
+    padding-top: calc(112 * var(--u));
+    padding-bottom: calc(330 * var(--u));
+  }
+  .ateliers .aph-titre {
+    --t: 66;
+  }
+  .ateliers .texte {
+    margin-top: calc(40 * var(--u));
+    max-width: calc(330 * var(--u));
+  }
+  .infos {
+    margin-top: calc(32 * var(--u));
+  }
+  .infos .aph-bouton {
+    margin-top: calc(24 * var(--u));
+    clip-path: polygon(2% 5%, 100% 0, 97% 100%, 0 93%);
+  }
+  .showroom {
+    min-height: calc(949 * var(--u));
+    padding-top: calc(104 * var(--u));
+  }
+  .showroom .aph-titre {
+    --t: 68;
+  }
+  .showroom .texte {
+    width: calc(176 * var(--u));
+    margin-top: calc(38 * var(--u));
+  }
+  .voir {
+    z-index: 3;
+    padding-left: calc(20 * var(--u));
+    clip-path: polygon(0 0, 100% 6%, 97% 100%, 0 94%);
+  }
+  .creations {
+    min-height: calc(595 * var(--u));
+    padding-top: calc(108 * var(--u));
+    padding-bottom: calc(100 * var(--u));
+  }
+  .creations .texte {
+    width: calc(190 * var(--u));
+    margin-top: calc(45 * var(--u));
+  }
+  .creations .lien {
+    margin-top: calc(12 * var(--u));
+  }
+  .ecrire {
+    padding-top: calc(74 * var(--u));
+    padding-bottom: calc(44 * var(--u));
+  }
+  .ecrire .aph-titre {
+    --t: 57;
+    margin-bottom: calc(30 * var(--u));
+  }
+
+  @media (min-width: 900px) {
+    .une {
+      min-height: calc(1152 * var(--u));
+      padding-top: calc(238 * var(--u));
+    }
+    .une .aph-titre {
+      --t: 216;
+      --penche: -4deg;
+      line-height: 0.82;
+    }
+    .moi {
+      width: calc(330 * var(--u));
+      margin-top: calc(77 * var(--u));
+      font-size: max(17px, calc(26 * var(--u)));
+    }
+    .venir,
+    .voir {
+      padding-left: 1.7em;
+      clip-path: polygon(2% 6%, 100% 0, 97% 94%, 0 100%);
+    }
+    .ateliers {
+      min-height: calc(1372 * var(--u));
+      padding-top: calc(210 * var(--u));
+      padding-bottom: calc(250 * var(--u));
+    }
+    .droite {
+      min-height: calc(860 * var(--u));
+      margin-left: calc(684 * var(--u));
+    }
+    .ateliers .aph-titre {
+      --t: 142;
+    }
+    .ateliers .texte {
+      max-width: calc(580 * var(--u));
+      margin-top: calc(44 * var(--u));
+      text-wrap: balance;
+    }
+    .infos {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: calc(24 * var(--u));
+    }
+    .infos .traits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(32 * var(--u));
+      width: calc(1000 * var(--u));
+    }
+    .infos .traits > div {
+      display: block;
+      padding-bottom: 0;
+    }
+    .infos .aph-bouton {
+      margin-top: 0;
+    }
+    .showroom {
+      min-height: calc(1132 * var(--u));
+      padding-top: calc(236 * var(--u));
+    }
+    .showroom .aph-titre {
+      --t: 168;
+    }
+    .showroom .texte {
+      width: calc(420 * var(--u));
+      margin-top: calc(12 * var(--u));
+      line-height: 1.35;
+    }
+    .creations {
+      min-height: calc(872 * var(--u));
+      padding: calc(196 * var(--u)) var(--marge) calc(210 * var(--u)) calc(640 * var(--u));
+    }
+    .creations .aph-titre {
+      --t: 136;
+    }
+    .creations .aph-titre em {
+      color: var(--citron);
+    }
+    .creations .texte {
+      width: calc(400 * var(--u));
+      margin-top: calc(36 * var(--u));
+    }
+    .ecrire {
+      display: grid;
+      grid-template-columns: 1fr calc(620 * var(--u));
+      min-height: calc(700 * var(--u));
+      padding-top: calc(215 * var(--u));
+      padding-bottom: calc(60 * var(--u));
+    }
+    .ecrire .aph-titre {
+      --t: 136;
+      margin-top: calc(-25 * var(--u));
+      margin-bottom: calc(40 * var(--u));
+    }
+    .ecrire .telephone {
+      margin-top: calc(8 * var(--u));
+      font-size: calc(64 * var(--u));
+    }
+  }
+</style>

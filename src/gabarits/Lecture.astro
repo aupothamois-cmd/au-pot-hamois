@@ -1,0 +1,23 @@
+---
+// Page de texte simple.
+import Page from './Page.astro';
+import Bloc from '../composants/Bloc.astro';
+const { titre, description, haut, bas, cachee = false } = Astro.props;
+---
+<Page titre={`${titre} | Au Pot Hamois`} description={description} fond="gres" cachee={cachee}>
+  <Bloc couleur="gres" plat class="lecture">
+    <h1 class="aph-titre">{haut}<br /><em>{bas}</em></h1>
+    <div class="prose"><slot /></div>
+  </Bloc>
+</Page>
+
+<style is:global>
+  .lecture > .aph-titre {
+    --t: 58;
+  }
+  @media (min-width: 900px) {
+    .lecture > .aph-titre {
+      --t: 120;
+    }
+  }
+</style>

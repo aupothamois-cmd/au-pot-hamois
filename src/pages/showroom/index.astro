@@ -1,0 +1,139 @@
+---
+import Page from '../../gabarits/Page.astro';
+import Bloc from '../../composants/Bloc.astro';
+import Piece from '../../composants/Piece.astro';
+import Legende from '../../composants/Legende.astro';
+import Galerie from '../../composants/Galerie.astro';
+import { piece } from '../../donnees/pieces.js';
+
+// Chaque pièce : place de la photo, puis place de son nom, sur téléphone et sur ordinateur.
+const blocs = [
+  [
+    ['cruche-bleue', [90, 290, 370, 5], [20, 640], [860, 150, 640, 5], [720, 800]],
+    ['plateau-a-tarte', [-50, 735, 330], [20, 890], [-90, 640, 660], [60, 945]],
+  ],
+  [
+    ['saladier-ondule', [-40, 130, 480, -4], [20, 430], [610, 230, 960, -4], [860, 830], 'Le modèle de nos vagues'],
+    ['coupe-ajouree', [190, 490, 250], [20, 590], [70, 240, 440], [90, 600]],
+    ['plat-a-pied', [-50, 690, 300], [150, 818], [250, 680, 420], [60, 810]],
+  ],
+  [
+    ['boite-galet', [-60, 120, 290], [20, 405], [-70, 250, 620], [90, 850]],
+    ['pot-a-oignons', [220, 150, 190, 3], [216, 530], [640, 200, 330, 3], [660, 850], '17,5 cm'],
+    ['main-a-sel', [30, 475, 150], [20, 692], [1080, 580, 250], [1090, 935]],
+    ['grandes-tasses', [30, 768, 380], [20, 950], [980, 230, 560], [1080, 500]],
+  ],
+].map((bloc) => bloc.map(([adresse, ...places]) => [piece(adresse), ...places]));
+---
+<Page
+  titre="Showroom, les poteries de Fabienne | Au Pot Hamois"
+  description="Saladiers, pichets, tasses, boîtes et plats en céramique, faits à la main par Fabienne dans son atelier de Ham-sous-Varsberg."
+  fond="orange"
+>
+  {
+    blocs.map((bloc, i) => (
+      <Bloc couleur={['orange', 'petrole', 'citron'][i]} plat={i === 0} retournee={i === 2} class={`vrac vrac-${i}`}>
+        {i === 0 && (
+          <h1 class="aph-titre colonne">
+            Showroom
+            <br />
+            <em class="blanc">en vrac.</em>
+          </h1>
+        )}
+        {bloc.map(([p, tel, nomTel, ordi, nomOrdi, court], n) => (
+          <Fragment>
+            <Piece fichier={`pieces/${p.photo}`} alt={p.description} tel={tel} ordi={ordi} lien={`/showroom/${p.adresse}`} vite={i === 0 && n === 0} />
+            <Legende piece={p} tel={nomTel} ordi={nomOrdi} court={court} />
+          </Fragment>
+        ))}
+      </Bloc>
+    ))
+  }
+
+  <Bloc couleur="vert" class="reste">
+    <h2 class="aph-titre" style="--penche:2deg">Et tout<br /><em class="jaune">le reste.</em></h2>
+    <p class="texte">Sans ordre et sans étiquette. L’étagère est pareille.</p>
+    <Galerie dossier="showroom" alt="Poterie de Fabienne" />
+  </Bloc>
+
+  <Bloc couleur="gres" retournee class="plait">
+    <Piece fichier="pieces/saladier-perce-gres.webp" alt="Saladier en grès percé de trous" ordi={[850, 210, 720, -3]} />
+    <div class="colonne">
+      <h2 class="aph-titre">Une pièce<br /><em>vous plaît ?</em></h2>
+      <p class="texte">Dites-le-moi. Je vous dirai si elle est encore là.</p>
+      <a class="aph-bouton" href="/contact">J’écris à Fabienne</a>
+    </div>
+  </Bloc>
+</Page>
+
+<style>
+  .vrac-0 {
+    min-height: calc(1035 * var(--u));
+    padding-top: calc(150 * var(--u));
+  }
+  .vrac-0 .aph-titre {
+    --t: 70;
+    --penche: -3deg;
+  }
+  .vrac-1 {
+    min-height: calc(985 * var(--u));
+  }
+  .vrac-2 {
+    min-height: calc(1100 * var(--u));
+  }
+  .reste {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(110 * var(--u));
+  }
+  .reste .texte {
+    margin: calc(26 * var(--u)) 0 calc(30 * var(--u));
+  }
+  .plait {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(50 * var(--u));
+  }
+  .plait .aph-titre {
+    --t: 58;
+  }
+  .plait .texte {
+    max-width: calc(330 * var(--u));
+    margin: calc(22 * var(--u)) 0;
+  }
+  @media (min-width: 900px) {
+    .vrac-0 {
+      min-height: calc(1152 * var(--u));
+      padding-top: calc(240 * var(--u));
+    }
+    .vrac-0 .aph-titre {
+      --t: 176;
+    }
+    .vrac-1 {
+      min-height: calc(1112 * var(--u));
+    }
+    .vrac-2 {
+      min-height: calc(1190 * var(--u));
+    }
+    .reste {
+      padding-top: calc(220 * var(--u));
+      padding-bottom: calc(230 * var(--u));
+    }
+    .reste .aph-titre {
+      --t: 136;
+    }
+    .reste .texte {
+      margin: calc(40 * var(--u)) 0 calc(60 * var(--u));
+    }
+    .plait {
+      min-height: calc(790 * var(--u));
+      padding-top: calc(230 * var(--u));
+      padding-bottom: calc(80 * var(--u));
+    }
+    .plait .aph-titre {
+      --t: 130;
+    }
+    .plait .texte {
+      max-width: calc(520 * var(--u));
+      margin: calc(40 * var(--u)) 0 calc(28 * var(--u));
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+// Une photo posée de travers. tel et ordi : [gauche, haut, largeur, inclinaison], en pixels de maquette
+// (390 de large sur téléphone, 1440 sur ordinateur). Sans tel ou sans ordi, elle ne s'y affiche pas.
+import { Image } from 'astro:assets';
+import { photo } from '../donnees/photos.js';
+const { fichier, alt = '', tel, ordi, lien, vite = false } = Astro.props;
+const image = photo(fichier);
+const [x, y, l, r = 0] = tel ?? [0, 0, 0];
+const [X, Y, L, R = 0] = ordi ?? [0, 0, 0];
+const largeurs = [320, 480, 720, 1000, 1400].filter((n) => n < image.width).concat(image.width);
+const tailles = [ordi && `(min-width: 900px) ${Math.round(L / 14.4)}vw`, tel ? `${Math.round(l / 3.9)}vw` : '1px']
+  .filter(Boolean)
+  .join(', ');
+const style = `--x:${x};--y:${y};--l:${l};--r:${r};--X:${X};--Y:${Y};--L:${L};--R:${R}`;
+const classe = ['pose', 'piece', !tel && 'ordi', !ordi && 'tel', fichier.endsWith('.jpg') && 'piece--photo'];
+const options = {
+  src: image,
+  alt,
+  widths: [...new Set(largeurs)],
+  sizes: tailles,
+  loading: vite ? 'eager' : 'lazy',
+  fetchpriority: vite ? 'high' : undefined,
+  quality: 80,
+};
+---
+{
+  lien ? (
+    <a class:list={classe} style={style} href={lien} tabindex="-1" aria-hidden="true">
+      <Image {...options} />
+    </a>
+  ) : (
+    <Image {...options} class:list={classe} style={style} />
+  )
+}

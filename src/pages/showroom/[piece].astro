@@ -1,0 +1,136 @@
+---
+import Page from '../../gabarits/Page.astro';
+import Bloc from '../../composants/Bloc.astro';
+import Piece from '../../composants/Piece.astro';
+import { pieces } from '../../donnees/pieces.js';
+import { photo } from '../../donnees/photos.js';
+
+export function getStaticPaths() {
+  return pieces.map((p, i) => ({
+    params: { piece: p.adresse },
+    props: { p, suivante: pieces[(i + 1) % pieces.length] },
+  }));
+}
+const { p, suivante } = Astro.props;
+
+// Centre la photo dans une zone, quelle que soit sa forme.
+function place(fichier, [cx, cy, largeurMax, hauteurMax], inclinaison) {
+  const { width, height } = photo(fichier);
+  const l = Math.min(largeurMax, (hauteurMax * width) / height);
+  const h = (l * height) / width;
+  return [Math.round(cx - l / 2), Math.round(cy - h / 2), Math.round(l), inclinaison];
+}
+const grande = `pieces/${p.photo}`;
+const autre = p.autrePhoto ? `pieces/${p.autrePhoto}` : `pieces/${suivante.photo}`;
+const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['Juste', 'à côté.'];
+---
+<Page
+  titre={`${p.nom} | Au Pot Hamois`}
+  description={`${p.description}. ${p.phrase}`}
+  fond="citron"
+>
+  <Bloc couleur="citron" plat class="fiche">
+    <Piece fichier={grande} alt={p.description} tel={place(grande, [195, 500, 500, 350], 5)} ordi={place(grande, [330, 660, 960, 700], -6)} vite />
+    <p class="pose aph-etiquette aph-etiquette--orange" style="--x:16;--y:655;--X:480;--Y:900">{p.etiquette}</p>
+    <div class="colonne">
+      <h1 class="aph-titre">{p.titre[0]}<br /><em>{p.titre[1]}</em></h1>
+      <p class="texte phrase">{p.phrase}</p>
+      {p.details.length > 0 && (
+        <dl class="traits">
+          {p.details.map(([nom, valeur]) => (
+            <div><dt>{nom}</dt><dd>{valeur}</dd></div>
+          ))}
+        </dl>
+      )}
+      <a class="aph-bouton" href={`/contact?piece=${encodeURIComponent(p.nom)}`}>{p.bouton ?? (p.feminin ? 'Elle me plaît' : 'Il me plaît')}</a>
+    </div>
+  </Bloc>
+
+  <Bloc couleur="orange" class="autre">
+    <Piece
+      fichier={autre}
+      alt={p.autrePhoto ? p.autreDescription : suivante.description}
+      tel={place(autre, [205, 395, 400, 270], -2)}
+      ordi={place(autre, [1090, 510, 720, 560], 3)}
+      lien={p.autrePhoto ? undefined : `/showroom/${suivante.adresse}`}
+    />
+    <div class="colonne">
+      <h2 class="aph-titre">{titre2[0]}<br /><em class="blanc">{titre2[1]}</em></h2>
+      <p class="texte faite">Chaque pièce est façonnée à la main. La vôtre aura ses propres bosses.</p>
+      <p class="suite">
+        <a class="lien" href={`/showroom/${suivante.adresse}`}>{suivante.nom}, juste à côté</a><br />
+        <a class="lien" href="/showroom">Retour au showroom</a>
+      </p>
+    </div>
+  </Bloc>
+</Page>
+
+<style>
+  .fiche {
+    padding-top: calc(150 * var(--u));
+    padding-bottom: calc(100 * var(--u));
+  }
+  .fiche .aph-titre {
+    --t: 86;
+    line-height: 0.85;
+  }
+  .phrase {
+    margin-top: calc(430 * var(--u));
+    max-width: calc(340 * var(--u));
+  }
+  .traits {
+    margin-top: calc(24 * var(--u));
+    font-weight: 500;
+  }
+  .fiche .aph-bouton {
+    margin-top: calc(24 * var(--u));
+  }
+  .autre {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(40 * var(--u));
+  }
+  .autre .aph-titre {
+    --t: 58;
+    --penche: 2deg;
+  }
+  .faite {
+    margin-top: calc(340 * var(--u));
+  }
+  .suite {
+    margin-top: calc(14 * var(--u));
+  }
+  .autre :global(.piece--photo) {
+    clip-path: polygon(0 3%, 97% 0, 100% 97%, 3% 100%);
+  }
+  @media (min-width: 900px) {
+    .fiche {
+      min-height: calc(1202 * var(--u));
+      padding: calc(250 * var(--u)) var(--marge) calc(230 * var(--u)) calc(810 * var(--u));
+    }
+    .fiche .aph-titre {
+      --t: 150;
+      --penche: 2deg;
+    }
+    .phrase {
+      margin-top: calc(35 * var(--u));
+      max-width: calc(540 * var(--u));
+    }
+    .traits {
+      max-width: calc(570 * var(--u));
+      font-size: max(17px, calc(23 * var(--u)));
+    }
+    .autre {
+      min-height: calc(830 * var(--u));
+      padding-top: calc(210 * var(--u));
+      padding-bottom: calc(60 * var(--u));
+    }
+    .autre .aph-titre {
+      --t: 118;
+      --penche: -2deg;
+    }
+    .faite {
+      margin-top: calc(70 * var(--u));
+      max-width: calc(460 * var(--u));
+    }
+  }
+</style>

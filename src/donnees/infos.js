@@ -1,0 +1,42 @@
+// Tout ce qui change de temps en temps est ici : dates, durées, tarifs, horaires, adresse.
+// Modifier le texte entre les apostrophes, enregistrer, et tout le site se met à jour.
+// Tant qu'une information n'est pas connue, laisser [à compléter]. Ne jamais inventer.
+
+export const ateliers = {
+  dates: '[à compléter]',
+  duree: '4 h',
+  groupe: '4 à 5 personnes par séance',
+  public: 'Adultes, enfants, débutants',
+
+  // Résumé affiché sur l'accueil.
+  tarif: '[à compléter]',
+
+  // Grille affichée sur la page Ateliers. Une ligne par tarif, par exemple :
+  // { quoi: 'Séance de création', prix: '00 €' },
+  tarifs: [
+    { quoi: 'Séance de création', prix: '[à compléter]' },
+    { quoi: 'Terre et cuisson', prix: '[à compléter]' },
+    { quoi: 'Émaillage fait par Fabienne', prix: '[à compléter]' },
+  ],
+  precisionTarifs: 'Même prix pour les enfants. La terre et la cuisson sont en plus.',
+};
+
+export const contact = {
+  telephone: '06 63 27 51 47',
+  telephoneLien: '+33663275147',
+  mail: 'fabienne@aupothamois.com',
+  rue: '21 rue de Guerting',
+  ville: '57880 Ham-sous-Varsberg',
+  jours: 'Lundi au vendredi',
+  heures: '9 h à 18 h',
+  facebook: 'https://www.facebook.com/aupothamois',
+  instagram: 'https://www.instagram.com/aupothamois/',
+};
+
+// Mentions légales : à remplir avec Fabienne.
+export const legal = {
+  statut: '[à compléter]',
+  siret: '[à compléter]',
+  // Combien de temps Fabienne garde les mails reçus par le formulaire, par exemple 'un an au plus après le dernier message'.
+  conservation: '[durée à compléter]',
+};

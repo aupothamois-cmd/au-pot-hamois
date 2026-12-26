@@ -1,0 +1,24 @@
+---
+// Toutes les photos d'un dossier de src/photos/.
+import { Image } from 'astro:assets';
+import { galerie } from '../donnees/photos.js';
+const { dossier, alt } = Astro.props;
+const photos = galerie(dossier);
+---
+<ul class="galerie" role="list">
+  {
+    photos.map(({ image }, i) => (
+      <li>
+        <Image
+          src={image}
+          alt={`${alt}, photo ${i + 1} sur ${photos.length}`}
+          widths={[260, 420, 700].filter((n) => n < image.width)}
+          width={Math.min(700, image.width)}
+          sizes="(min-width: 900px) 23vw, (min-width: 600px) 31vw, 46vw"
+          loading="lazy"
+          quality={72}
+        />
+      </li>
+    ))
+  }
+</ul>

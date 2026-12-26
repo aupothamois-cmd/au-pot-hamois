@@ -1,0 +1,9 @@
+---
+import Lecture from '../gabarits/Lecture.astro';
+import { contact } from '../donnees/infos.js';
+---
+<Lecture titre="Message non envoyé" description="Votre message n’est pas parti." haut="Oups." bas="Pas parti." cachee>
+  <p>Votre message n’est pas parti. Appelez-moi, ce sera plus simple :</p>
+  <p><a class="telephone" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a></p>
+  <p><a class="lien" href="/contact">Réessayer</a></p>
+</Lecture>

@@ -1,0 +1,529 @@
+/* Mise en page du site. Les couleurs et les formes viennent de au-pot-hamois.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--noir);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html:has(#menu:popover-open) {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  container-type: inline-size;
+  font-family: var(--font-texte);
+  line-height: 1.5;
+  color: var(--noir);
+}
+main,
+.pied,
+.entete {
+  font-size: var(--petit);
+}
+img {
+  display: block;
+  max-width: none;
+}
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 4px solid var(--cadre, var(--petrole));
+  outline-offset: 3px;
+}
+.evitement {
+  position: absolute;
+  left: 0;
+  top: -200px;
+  z-index: 20;
+  padding: 16px 24px;
+  background: var(--blanc);
+  color: var(--noir);
+  font-weight: 800;
+}
+.evitement:focus {
+  top: 0;
+}
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 899.98px) {
+  .ordi {
+    display: none !important;
+  }
+}
+@media (min-width: 900px) {
+  .tel {
+    display: none !important;
+  }
+}
+
+/* En-tête */
+.entete {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+}
+.logo {
+  position: absolute;
+  left: var(--marge);
+  top: calc(18 * var(--u));
+}
+.logo img {
+  width: calc(122 * var(--u));
+  height: auto;
+}
+.menu-bouton {
+  position: absolute;
+  right: 0;
+  top: calc(30 * var(--u));
+  width: calc(124 * var(--u));
+  height: calc(56 * var(--u));
+  padding: 0;
+  border: 0;
+  background: var(--noir);
+  color: var(--blanc);
+  clip-path: polygon(6% 10%, 100% 0, 100% 94%, 0 100%);
+  font: 900 calc(26 * var(--u)) / 1 var(--font-titre);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+.menu-bouton--clair,
+.fond-petrole .menu-bouton,
+.fond-vert .menu-bouton {
+  background: var(--blanc);
+  color: var(--noir);
+}
+@media (min-width: 900px) {
+  .logo {
+    top: calc(26 * var(--u));
+  }
+  .logo img {
+    width: calc(176 * var(--u));
+  }
+  .aph-menu {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+}
+
+/* Menu du téléphone, en plein écran */
+#menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  background: var(--petrole);
+  color: var(--blanc);
+  --cadre: var(--citron);
+}
+#menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+#menu .haut {
+  position: relative;
+  flex: none;
+  height: calc(134 * var(--u));
+}
+#menu .menu-bouton {
+  width: calc(136 * var(--u));
+}
+.bandes {
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+.bandes a {
+  display: block;
+  position: relative;
+  width: calc(430 * var(--u));
+  margin: 0 0 calc(3 * var(--u)) calc(-16 * var(--u));
+  padding: calc(24 * var(--u)) 0 calc(26 * var(--u)) calc(36 * var(--u));
+  font: 900 calc(60 * var(--u)) / 0.95 var(--font-titre);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--noir);
+}
+.bandes a:nth-child(1) {
+  background: var(--orange);
+  clip-path: polygon(0 8%, 30% 0, 62% 7%, 100% 2%, 100% 90%, 70% 100%, 34% 93%, 0 100%);
+  rotate: -3deg;
+}
+.bandes a:nth-child(2) {
+  background: var(--citron);
+  clip-path: polygon(0 0, 38% 8%, 70% 0, 100% 6%, 100% 100%, 58% 92%, 26% 100%, 0 94%);
+  rotate: 2deg;
+}
+.bandes a:nth-child(3) {
+  background: var(--vert);
+  color: var(--blanc);
+  font-size: calc(57 * var(--u));
+  clip-path: polygon(0 6%, 24% 0, 66% 8%, 100% 0, 100% 94%, 76% 100%, 40% 92%, 0 98%);
+  rotate: -1.5deg;
+}
+.bandes a:nth-child(4) {
+  background: var(--gres);
+  clip-path: polygon(0 0, 34% 7%, 74% 0, 100% 8%, 100% 96%, 64% 90%, 30% 100%, 0 92%);
+  rotate: 2.5deg;
+}
+.bandes a:hover,
+.bandes a[aria-current] {
+  font-style: italic;
+}
+#menu .decor {
+  flex: 1 1 calc(150 * var(--u));
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(-20 * var(--u));
+}
+#menu .decor img {
+  position: absolute;
+  left: calc(118 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(400 * var(--u));
+  height: auto;
+  rotate: 3deg;
+}
+#menu .bas {
+  flex: none;
+  position: relative;
+  padding: calc(18 * var(--u)) var(--marge);
+  background: var(--noir);
+  font-size: var(--petit);
+}
+#menu .bas .telephone {
+  font-size: calc(34 * var(--u));
+}
+@supports not selector(:popover-open) {
+  #menu,
+  .entete .menu-bouton {
+    display: none;
+  }
+}
+
+/* Blocs de couleur : chacun commence par une vague et passe par-dessus le précédent */
+.bloc {
+  position: relative;
+  padding: 0 var(--marge);
+}
+.bloc--vague {
+  margin-top: calc(-1 * var(--vague));
+  background: linear-gradient(transparent calc(var(--vague) - 1px), var(--fond) calc(var(--vague) - 1px));
+}
+.bloc--plat {
+  background: var(--fond);
+}
+.bloc > .vague {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--vague);
+  fill: var(--fond);
+}
+.bloc > .vague--retournee {
+  scale: -1 1;
+}
+.f-orange {
+  --fond: var(--orange);
+}
+.f-citron {
+  --fond: var(--citron);
+}
+.f-gres {
+  --fond: var(--gres);
+}
+.f-petrole,
+.f-vert,
+.f-noir {
+  color: var(--blanc);
+  --cadre: var(--citron);
+}
+.f-petrole {
+  --fond: var(--petrole);
+}
+.f-vert {
+  --fond: var(--vert);
+}
+.f-noir {
+  --fond: var(--noir);
+}
+main {
+  position: relative;
+  overflow-x: clip;
+}
+.colonne {
+  position: relative;
+  z-index: 2;
+}
+.texte {
+  font-size: var(--texte);
+}
+.jaune {
+  color: var(--citron);
+}
+.blanc {
+  color: var(--blanc);
+}
+.lien {
+  display: inline-block;
+  padding: 10px 0;
+  font-size: var(--texte);
+  font-weight: 800;
+  text-decoration-thickness: var(--trait);
+  text-underline-offset: 0.3em;
+}
+.lien:hover {
+  font-style: italic;
+}
+
+/* Éléments posés de travers. Les nombres sont ceux des maquettes. */
+.pose {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.pose.piece {
+  width: calc(var(--l) * var(--u));
+  height: auto;
+  rotate: calc(var(--r, 0) * 1deg);
+}
+a.pose.piece img {
+  width: 100%;
+  height: auto;
+}
+.pose.aph-etiquette {
+  z-index: 3;
+}
+@media (min-width: 900px) {
+  .pose {
+    left: calc(var(--X) * var(--u));
+    top: calc(var(--Y) * var(--u));
+  }
+  .pose.piece {
+    width: calc(var(--L) * var(--u));
+    rotate: calc(var(--R, 0) * 1deg);
+  }
+}
+
+/* Listes à traits : dates, durées, dimensions */
+.traits {
+  font-size: var(--texte);
+}
+.traits > div {
+  display: grid;
+  grid-template-columns: 6.2em 1fr;
+  padding: 0.55em 0;
+  border-top: var(--trait) solid;
+}
+.traits dt {
+  font-weight: 800;
+}
+
+/* Galeries */
+.galerie {
+  columns: 2;
+  column-gap: calc(14 * var(--u));
+  list-style: none;
+}
+.galerie li {
+  break-inside: avoid;
+  padding-bottom: calc(14 * var(--u));
+}
+.galerie img {
+  width: 100%;
+  height: auto;
+  background: var(--gres);
+}
+.galerie li:nth-child(4n + 1) img {
+  clip-path: polygon(0 2%, 97% 0, 100% 98%, 3% 100%);
+}
+.galerie li:nth-child(4n + 2) img {
+  clip-path: polygon(3% 0, 100% 3%, 98% 100%, 0 97%);
+}
+.galerie li:nth-child(4n + 3) img {
+  clip-path: polygon(0 0, 100% 2%, 96% 98%, 2% 100%);
+}
+.galerie li:nth-child(4n + 4) img {
+  clip-path: polygon(2% 3%, 98% 0, 100% 100%, 0 98%);
+}
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .galerie {
+    columns: 3;
+  }
+}
+@media (min-width: 900px) {
+  .galerie {
+    columns: 4;
+    column-gap: calc(28 * var(--u));
+  }
+  .galerie li {
+    padding-bottom: calc(28 * var(--u));
+  }
+}
+
+/* Formulaire */
+.formulaire {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+  font-size: var(--petit);
+}
+.formulaire .info {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.formulaire .retour:not(:empty) {
+  padding: 14px 18px;
+  background: var(--noir);
+  color: var(--blanc);
+  font-weight: 700;
+}
+.formulaire .aph-bouton {
+  justify-self: start;
+}
+.piege {
+  position: absolute;
+  left: -9999px;
+}
+@media (min-width: 900px) {
+  .formulaire {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(18 * var(--u)) calc(20 * var(--u));
+    max-width: none;
+  }
+  .formulaire > .large {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Pied de page */
+.telephone {
+  display: inline-block;
+  font: 900 calc(38 * var(--u)) / 1.1 var(--font-titre);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pied {
+  position: relative;
+  padding: calc(26 * var(--u)) var(--marge) calc(20 * var(--u));
+  background: var(--noir);
+  color: var(--blanc);
+  line-height: 1.45;
+  font-size: clamp(17px, 17 * var(--u), 24px);
+  --cadre: var(--citron);
+}
+.pied .rang {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(18 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+.pied .rang img {
+  width: calc(122 * var(--u));
+  height: auto;
+}
+.pied .mail {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 700;
+}
+.secours {
+  display: none !important;
+}
+@supports not selector(:popover-open) {
+  .pied .secours {
+    display: flex !important;
+  }
+}
+.pied .liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3em;
+  margin-top: calc(14 * var(--u));
+  list-style: none;
+}
+.pied .liens a {
+  display: inline-block;
+  padding: 8px 0;
+}
+@media (min-width: 900px) {
+  .pied {
+    padding-top: calc(28 * var(--u));
+    font-size: max(17px, calc(19 * var(--u)));
+  }
+  .pied .rang {
+    align-items: center;
+    justify-content: flex-start;
+    gap: calc(60 * var(--u));
+    margin: 0;
+  }
+  .pied .rang img {
+    width: calc(164 * var(--u));
+  }
+  .pied .reseaux {
+    margin: 0 0 0 auto;
+    font-weight: 700;
+  }
+  .pied .mail {
+    padding: 0;
+  }
+}
+
+/* Pages de texte : mentions légales, confidentialité, messages */
+.lecture {
+  padding-top: calc(150 * var(--u));
+  padding-bottom: calc(60 * var(--u));
+}
+.lecture .prose {
+  max-width: 38em;
+  margin-top: calc(40 * var(--u));
+  font-size: clamp(18px, 19 * var(--u), 24px);
+}
+.lecture .prose h2 {
+  margin: 1.6em 0 0.3em;
+  font: 900 1.6em / 1 var(--font-titre);
+  letter-spacing: -0.03em;
+}
+.lecture .prose p + p {
+  margin-top: 0.8em;
+}
+.lecture .prose ul {
+  padding-left: 1.2em;
+}
+@media (min-width: 900px) {
+  .lecture {
+    padding-top: calc(240 * var(--u));
+  }
+  .lecture .prose {
+    font-size: max(18px, calc(21 * var(--u)));
+  }
+}

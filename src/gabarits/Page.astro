@@ -1,0 +1,114 @@
+---
+import '../styles/au-pot-hamois.css';
+import '../styles/site.css';
+import { Image } from 'astro:assets';
+import savate from '@fontsource-variable/savate/files/savate-latin-wght-normal.woff2?url';
+import { contact } from '../donnees/infos.js';
+import { photo } from '../donnees/photos.js';
+
+// fond : couleur du haut de la page (orange, citron, vert, petrole, gres).
+const { titre, description, fond, cachee = false } = Astro.props;
+const chemin = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const adresse = new URL(chemin, Astro.site).href;
+const sombre = fond === 'petrole' || fond === 'vert';
+const pages = [
+  ['/ateliers', 'Les ateliers'],
+  ['/showroom', 'Showroom'],
+  ['/vos-creations', 'Vos créations'],
+  ['/contact', 'Contact'],
+];
+const actuelle = (lien) => (chemin === lien ? 'page' : chemin.startsWith(`${lien}/`) ? 'true' : undefined);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {cachee ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={adresse} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Au Pot Hamois" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresse} />
+    <meta property="og:image" content={new URL('/partage.jpg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={{ orange: '#ee5a1c', citron: '#f2cb1d', vert: '#1c6a53', petrole: '#0b4460', gres: '#ddcba6' }[fond]} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={savate} as="font" type="font/woff2" crossorigin />
+    <slot name="tete" />
+  </head>
+  <body class={`fond-${fond}`}>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete" style={sombre ? '--cadre: var(--citron)' : undefined}>
+      <a class="logo" href="/">
+        <img src={sombre ? '/logo/logo-blanc.svg' : '/logo/logo-noir.svg'} alt="Au pot hamois, accueil" width="176" height="125" />
+      </a>
+      <button class="menu-bouton tel" type="button" popovertarget="menu">Menu</button>
+      <nav class="aph-menu ordi" aria-label="Menu principal">
+        {pages.map(([lien, nom]) => <a href={lien} aria-current={actuelle(lien)}>{nom}</a>)}
+      </nav>
+    </header>
+
+    <div id="menu" class="tel" popover>
+      <div class="haut">
+        <a class="logo" href="/"><img src="/logo/logo-blanc.svg" alt="Au pot hamois, accueil" width="122" height="87" loading="lazy" /></a>
+        <button class="menu-bouton menu-bouton--clair" type="button" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+      </div>
+      <nav class="bandes" aria-label="Menu principal">
+        {pages.map(([lien, nom]) => <a href={lien} aria-current={actuelle(lien)}>{nom}</a>)}
+      </nav>
+      <div class="decor">
+        <Image src={photo('pieces/deux-pichets.webp')} alt="" widths={[420, 800, 1100]} sizes="100vw" loading="lazy" />
+      </div>
+      <div class="bas">
+        <a class="telephone jaune" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a>
+        <p>{contact.jours}, {contact.heures}</p>
+      </div>
+    </div>
+
+    <main id="contenu" tabindex="-1" style="outline: 0">
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="tel">
+        <a class="telephone jaune" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a><br />
+        <a class="mail" href={`mailto:${contact.mail}`}>{contact.mail}</a>
+        <div class="rang">
+          <p>{contact.rue}<br />{contact.ville}<br />{contact.jours}<br />{contact.heures}</p>
+          <img src="/logo/logo-blanc.svg" alt="" width="122" height="87" loading="lazy" />
+        </div>
+      </div>
+      <div class="rang ordi">
+        <img src="/logo/logo-blanc.svg" alt="" width="164" height="116" loading="lazy" />
+        <p>{contact.rue}<br />{contact.ville}</p>
+        <p>{contact.jours}, {contact.heures}<br /><a class="mail jaune" href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
+        <ul class="liens reseaux" role="list">
+          <li><a href={contact.facebook}>Facebook</a></li>
+          <li><a href={contact.instagram}>Instagram</a></li>
+        </ul>
+      </div>
+      <ul class="liens secours" role="list">
+        {pages.map(([lien, nom]) => <li><a href={lien}>{nom}</a></li>)}
+      </ul>
+      <ul class="liens" role="list">
+        <li class="tel"><a href={contact.facebook}>Facebook</a></li>
+        <li class="tel"><a href={contact.instagram}>Instagram</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/confidentialite">Confidentialité</a></li>
+      </ul>
+    </footer>
+
+    <script>
+      // Le menu ne reste pas ouvert quand on revient en arrière ou qu'on passe sur grand écran.
+      const menu = document.getElementById('menu');
+      const fermer = () => menu?.matches(':popover-open') && menu.hidePopover();
+      addEventListener('pageshow', fermer);
+      matchMedia('(min-width: 900px)').addEventListener('change', fermer);
+    </script>
+  </body>
+</html>

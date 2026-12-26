@@ -1,0 +1,181 @@
+---
+import Page from '../gabarits/Page.astro';
+import Bloc from '../composants/Bloc.astro';
+import Piece from '../composants/Piece.astro';
+import { ateliers, contact } from '../donnees/infos.js';
+
+const etapes = [
+  ['Création', 'Je me présente, je vous explique comment la terre fonctionne, et vous vous lancez. Une pièce ou plusieurs, à vous de voir.'],
+  ['Cuisson', 'Vos pièces sèchent tranquillement chez moi. Ensuite, je m’occupe du four.'],
+  ['Émaillage', 'Vous revenez mettre la couleur. Pas le temps ? Je peux émailler pour vous, en supplément.'],
+  ['Et rebelote', 'Création, cuisson, émaillage, et c’est reparti pour un tour. Vous êtes prévenus.'],
+];
+---
+<Page
+  titre="Ateliers de poterie à Ham-sous-Varsberg | Au Pot Hamois"
+  description="Ateliers de poterie chez Fabienne, à Ham-sous-Varsberg : séances de 4 h, 4 à 5 personnes, ouvertes aux adultes, aux enfants et aux débutants."
+  fond="petrole"
+>
+  <Bloc couleur="petrole" plat class="une">
+    <Piece fichier="pieces/coupe-orange.webp" alt="Grande coupe orange au bord irrégulier" tel={[60, 590, 400, -3]} ordi={[720, 330, 860, -4]} vite />
+    <div class="colonne">
+      <h1 class="aph-titre">Quatre<br />heures les<br /><em class="jaune">mains dans<br />la terre.</em></h1>
+      <p class="texte">Adultes, enfants, débutants : tout le monde met les mains dedans. On est 4 à 5 autour de la table, alors j’ai le temps pour chacun.</p>
+      <a class="aph-bouton aph-bouton--citron" href="/contact">Je réserve</a>
+    </div>
+  </Bloc>
+
+  <Bloc couleur="citron" class="tour">
+    <h2 class="aph-titre">Comment<br /><em>ça tourne.</em></h2>
+    <ol class="etapes" role="list">
+      {etapes.map(([nom, texte]) => <li><h3>{nom}</h3><p>{texte}</p></li>)}
+    </ol>
+  </Bloc>
+
+  <Bloc couleur="gres" retournee class="pratique">
+    <Piece fichier="pieces/deux-pichets.webp" alt="Deux pichets en céramique, un orange à petites fleurs et un bleu" ordi={[800, 260, 700, 3]} />
+    <div class="colonne">
+      <h2 class="aph-titre" style="--penche:2deg">Le côté<br /><em>pratique.</em></h2>
+      <dl class="traits">
+        <div><dt>Pour qui</dt><dd>{ateliers.public}</dd></div>
+        <div><dt>Durée</dt><dd>{ateliers.duree}</dd></div>
+        <div><dt>Groupe</dt><dd>{ateliers.groupe}</dd></div>
+        <div><dt>Dates</dt><dd>{ateliers.dates}</dd></div>
+        <div><dt>Adresse</dt><dd>{contact.rue},<br />{contact.ville}</dd></div>
+      </dl>
+      <h3 class="sous-titre">Tarifs</h3>
+      <dl class="traits tarifs">
+        {ateliers.tarifs.map(({ quoi, prix }) => <div><dt>{quoi}</dt><dd>{prix}</dd></div>)}
+      </dl>
+      <p class="note">{ateliers.precisionTarifs}</p>
+      <a class="aph-bouton" href="/contact">Je réserve</a>
+    </div>
+  </Bloc>
+</Page>
+
+<style>
+  .une {
+    min-height: calc(960 * var(--u));
+    padding-top: calc(146 * var(--u));
+    padding-bottom: calc(330 * var(--u));
+  }
+  .une .aph-titre {
+    --t: 62;
+    --penche: -3deg;
+  }
+  .une .texte {
+    max-width: calc(340 * var(--u));
+    margin: calc(34 * var(--u)) 0 calc(24 * var(--u));
+  }
+  .tour {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(110 * var(--u));
+  }
+  .tour .aph-titre {
+    --t: 64;
+  }
+  .etapes {
+    display: grid;
+    gap: calc(16 * var(--u));
+    margin: calc(34 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .etapes li {
+    padding: 1.5em 1.7em 1.7em;
+    font-size: var(--texte);
+  }
+  .etapes li:nth-child(1) {
+    background: var(--orange);
+    clip-path: polygon(0 4%, 98% 0, 100% 97%, 2% 100%);
+    rotate: -1.5deg;
+  }
+  .etapes li:nth-child(2) {
+    background: var(--petrole);
+    color: var(--blanc);
+    clip-path: polygon(2% 0, 100% 5%, 97% 100%, 0 95%);
+    rotate: 1.5deg;
+  }
+  .etapes li:nth-child(3) {
+    background: var(--vert);
+    color: var(--blanc);
+    clip-path: polygon(0 0, 97% 4%, 100% 100%, 3% 96%);
+    rotate: -1deg;
+  }
+  .etapes li:nth-child(4) {
+    background: var(--noir);
+    color: var(--blanc);
+    clip-path: polygon(3% 5%, 100% 0, 98% 95%, 0 100%);
+    rotate: 2deg;
+  }
+  .etapes h3,
+  .sous-titre {
+    margin: 0 0 0.35em;
+    font: 900 calc(38 * var(--u)) / 1 var(--font-titre);
+    letter-spacing: -0.03em;
+  }
+  .pratique {
+    padding-top: calc(110 * var(--u));
+    padding-bottom: calc(50 * var(--u));
+  }
+  .pratique .aph-titre {
+    --t: 64;
+    margin-bottom: calc(34 * var(--u));
+  }
+  .pratique .sous-titre {
+    margin-top: calc(34 * var(--u));
+  }
+  .tarifs > div {
+    grid-template-columns: 1fr auto;
+    gap: 1em;
+  }
+  .note {
+    margin: 0.6em 0 1.4em;
+  }
+
+  @media (min-width: 900px) {
+    .une {
+      min-height: calc(1080 * var(--u));
+      padding-top: calc(230 * var(--u));
+      padding-bottom: calc(250 * var(--u));
+    }
+    .une .aph-titre {
+      --t: 136;
+    }
+    .une .texte {
+      max-width: calc(560 * var(--u));
+      margin: calc(40 * var(--u)) 0 calc(30 * var(--u));
+    }
+    .tour {
+      padding-top: calc(220 * var(--u));
+      padding-bottom: calc(240 * var(--u));
+    }
+    .tour .aph-titre {
+      --t: 150;
+    }
+    .etapes {
+      grid-template-columns: 1fr 1fr;
+      gap: calc(26 * var(--u)) calc(30 * var(--u));
+      margin-top: calc(64 * var(--u));
+    }
+    .etapes li {
+      padding: calc(44 * var(--u)) calc(56 * var(--u)) calc(50 * var(--u));
+    }
+    .etapes h3,
+    .sous-titre {
+      font-size: calc(56 * var(--u));
+    }
+    .pratique {
+      padding-top: calc(210 * var(--u));
+      padding-bottom: calc(80 * var(--u));
+    }
+    .pratique .aph-titre {
+      --t: 130;
+      margin-bottom: calc(50 * var(--u));
+    }
+    .pratique .traits,
+    .note {
+      max-width: calc(720 * var(--u));
+    }
+  }
+</style>

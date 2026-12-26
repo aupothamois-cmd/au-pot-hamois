@@ -1,0 +1,63 @@
+---
+import { contact } from '../donnees/infos.js';
+---
+<form class="formulaire" action="/api/contact" method="post" data-contact>
+  <div class="aph-champ">
+    <label for="nom">Votre nom</label>
+    <input id="nom" name="nom" type="text" autocomplete="name" required maxlength="100" />
+  </div>
+  <div class="aph-champ">
+    <label for="mail">Votre mail</label>
+    <input id="mail" name="mail" type="email" autocomplete="email" required maxlength="200" />
+  </div>
+  <div class="aph-champ large">
+    <label for="message">Votre message</label>
+    <textarea id="message" name="message" required maxlength="4000" rows="4"></textarea>
+  </div>
+  <p class="piege" aria-hidden="true">
+    <label for="site">Laissez ce champ vide</label>
+    <input id="site" name="site" type="text" tabindex="-1" autocomplete="off" />
+  </p>
+  <input type="hidden" name="duree" value="" />
+  <p class="info large">
+    Votre nom, votre mail et votre message servent seulement à vous répondre. <a href="/confidentialite">En savoir plus</a>
+  </p>
+  <button class="aph-bouton" type="submit">J’envoie</button>
+  <p class="retour large" role="status" data-telephone={contact.telephone}></p>
+</form>
+
+<script>
+  const arrivee = Date.now();
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact]')) {
+    const retour = form.querySelector<HTMLElement>('.retour')!;
+    const bouton = form.querySelector<HTMLButtonElement>('button')!;
+    const message = form.querySelector<HTMLTextAreaElement>('textarea')!;
+
+    const piece = new URLSearchParams(location.search).get('piece');
+    if (piece && !message.value) {
+      message.value = `Bonjour Fabienne, une pièce me plaît : ${piece.slice(0, 60)}. Est-elle encore là ?`;
+    }
+
+    form.addEventListener('submit', async (evenement) => {
+      evenement.preventDefault();
+      const donnees = new FormData(form);
+      donnees.set('duree', String(Date.now() - arrivee));
+      bouton.disabled = true;
+      retour.textContent = 'Envoi en cours…';
+      try {
+        const reponse = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new URLSearchParams(donnees as unknown as Record<string, string>),
+        });
+        const resultat = await reponse.json();
+        if (!reponse.ok || !resultat.ok) throw new Error(resultat.erreur);
+        form.reset();
+        retour.textContent = 'Merci ! Message bien parti. Je vous réponds dès que j’ai les mains propres.';
+      } catch {
+        retour.textContent = `Votre message n’est pas parti. Appelez-moi, ce sera plus simple : ${retour.dataset.telephone}`;
+      }
+      bouton.disabled = false;
+    });
+  }
+</script>

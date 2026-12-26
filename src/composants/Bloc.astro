@@ -1,0 +1,9 @@
+---
+// Un bloc de couleur. couleur : orange, citron, vert, petrole, gres.
+import Vague from './Vague.astro';
+const { couleur, retournee = false, plat = false, id, class: classe, ...reste } = Astro.props;
+---
+<section {...reste} id={id} class:list={['bloc', `f-${couleur}`, plat ? 'bloc--plat' : 'bloc--vague', classe]}>
+  {!plat && <Vague retournee={retournee} />}
+  <slot />
+</section>
