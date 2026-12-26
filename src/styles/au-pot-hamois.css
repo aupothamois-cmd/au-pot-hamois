@@ -79,7 +79,7 @@
   outline-offset: -9px;
 }
 
-/* Menu ordinateur : quatre bandes qui pendent du haut */
+/* Menu ordinateur : cinq bandes qui pendent du haut */
 .aph-menu {
   display: flex;
   justify-content: flex-end;
@@ -96,21 +96,26 @@
   transition: padding 0.25s ease-out;
 }
 .aph-menu a:nth-child(1) {
+  background: var(--billot);
+  padding-top: calc(46 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 3% 93%);
+}
+.aph-menu a:nth-child(2) {
   background: var(--petrole);
   clip-path: polygon(0 0, 100% 0, 97% 92%, 4% 100%);
 }
-.aph-menu a:nth-child(2) {
+.aph-menu a:nth-child(3) {
   background: var(--citron);
   color: var(--noir);
   padding-top: calc(56 * var(--u));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 90%);
 }
-.aph-menu a:nth-child(3) {
+.aph-menu a:nth-child(4) {
   background: var(--vert);
   padding-top: calc(36 * var(--u));
   clip-path: polygon(0 0, 100% 0, 96% 100%, 2% 90%);
 }
-.aph-menu a:nth-child(4) {
+.aph-menu a:nth-child(5) {
   background: var(--noir);
   padding-top: calc(50 * var(--u));
   padding-right: calc(60 * var(--u));
@@ -121,12 +126,12 @@
   padding-top: calc(82 * var(--u));
   font-style: italic;
 }
-/* Une bande de la même couleur que le fond passe en blanc. */
-.fond-petrole .aph-menu a:nth-child(1),
-.fond-citron .aph-menu a:nth-child(2),
-.fond-vert .aph-menu a:nth-child(3) {
+/* La page où l'on se trouve : bande blanche, plus longue, en italique et soulignée. */
+.aph-menu a[aria-current] {
   background: var(--blanc);
   color: var(--noir);
+  text-decoration: underline max(3px, calc(4 * var(--u)));
+  text-underline-offset: 0.22em;
 }
 
 /* Titres */

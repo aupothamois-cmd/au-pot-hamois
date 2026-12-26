@@ -111,6 +111,18 @@ a {
   background: var(--blanc);
   color: var(--noir);
 }
+/* Sur téléphone le menu est fermé : on dit quand même où l'on est. */
+.ici {
+  position: absolute;
+  right: 0;
+  top: max(86px, calc(96 * var(--u)));
+  padding: 0.25em calc(20 * var(--u)) 0.3em 1em;
+  background: var(--blanc);
+  color: var(--noir);
+  clip-path: polygon(3% 0, 100% 6%, 100% 100%, 0 94%);
+  font-size: clamp(16px, 16 * var(--u), 24px);
+  line-height: 1.3;
+}
 @media (min-width: 900px) {
   .logo {
     top: calc(26 * var(--u));
@@ -163,31 +175,36 @@ a {
   position: relative;
   width: calc(430 * var(--u));
   margin: 0 0 calc(3 * var(--u)) calc(-16 * var(--u));
-  padding: calc(24 * var(--u)) 0 calc(26 * var(--u)) calc(36 * var(--u));
-  font: 900 calc(60 * var(--u)) / 0.95 var(--font-titre);
+  padding: calc(17 * var(--u)) 0 calc(18 * var(--u)) calc(36 * var(--u));
+  font: 900 calc(53 * var(--u)) / 0.95 var(--font-titre);
   letter-spacing: -0.03em;
   text-decoration: none;
   white-space: nowrap;
   color: var(--noir);
 }
 .bandes a:nth-child(1) {
+  background: var(--billot);
+  color: var(--blanc);
+  clip-path: polygon(0 3%, 40% 8%, 72% 0, 100% 7%, 100% 95%, 60% 100%, 28% 93%, 0 100%);
+  rotate: 1.5deg;
+}
+.bandes a:nth-child(2) {
   background: var(--orange);
   clip-path: polygon(0 8%, 30% 0, 62% 7%, 100% 2%, 100% 90%, 70% 100%, 34% 93%, 0 100%);
   rotate: -3deg;
 }
-.bandes a:nth-child(2) {
+.bandes a:nth-child(3) {
   background: var(--citron);
   clip-path: polygon(0 0, 38% 8%, 70% 0, 100% 6%, 100% 100%, 58% 92%, 26% 100%, 0 94%);
   rotate: 2deg;
 }
-.bandes a:nth-child(3) {
+.bandes a:nth-child(4) {
   background: var(--vert);
   color: var(--blanc);
-  font-size: calc(57 * var(--u));
   clip-path: polygon(0 6%, 24% 0, 66% 8%, 100% 0, 100% 94%, 76% 100%, 40% 92%, 0 98%);
   rotate: -1.5deg;
 }
-.bandes a:nth-child(4) {
+.bandes a:nth-child(5) {
   background: var(--gres);
   clip-path: polygon(0 0, 34% 7%, 74% 0, 100% 8%, 100% 96%, 64% 90%, 30% 100%, 0 92%);
   rotate: 2.5deg;
@@ -195,6 +212,12 @@ a {
 .bandes a:hover,
 .bandes a[aria-current] {
   font-style: italic;
+}
+.bandes a[aria-current] {
+  background: var(--blanc);
+  color: var(--noir);
+  text-decoration: underline calc(5 * var(--u));
+  text-underline-offset: 0.16em;
 }
 #menu .decor {
   flex: 1 1 calc(150 * var(--u));

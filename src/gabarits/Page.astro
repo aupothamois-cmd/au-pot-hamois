@@ -8,16 +8,18 @@ import { photo } from '../donnees/photos.js';
 
 // fond : couleur du haut de la page (orange, citron, vert, petrole, gres).
 const { titre, description, fond, cachee = false } = Astro.props;
-const chemin = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const chemin = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const adresse = new URL(chemin, Astro.site).href;
 const sombre = fond === 'petrole' || fond === 'vert';
 const pages = [
+  ['/', 'Accueil'],
   ['/ateliers', 'Les ateliers'],
   ['/showroom', 'Showroom'],
   ['/vos-creations', 'Vos créations'],
   ['/contact', 'Contact'],
 ];
-const actuelle = (lien) => (chemin === lien ? 'page' : chemin.startsWith(`${lien}/`) ? 'true' : undefined);
+const actuelle = (lien) => (chemin === lien ? 'page' : lien !== '/' && chemin.startsWith(`${lien}/`) ? 'true' : undefined);
+const nomIci = pages.find(([lien]) => actuelle(lien))?.[1];
 ---
 <!doctype html>
 <html lang="fr">
@@ -48,6 +50,7 @@ const actuelle = (lien) => (chemin === lien ? 'page' : chemin.startsWith(`${lien
         <img src={sombre ? '/logo/logo-blanc.svg' : '/logo/logo-noir.svg'} alt="Au pot hamois, accueil" width="176" height="125" />
       </a>
       <button class="menu-bouton tel" type="button" popovertarget="menu">Menu</button>
+      {nomIci && <p class="ici tel">Vous êtes ici : <strong>{nomIci}</strong></p>}
       <nav class="aph-menu ordi" aria-label="Menu principal">
         {pages.map(([lien, nom]) => <a href={lien} aria-current={actuelle(lien)}>{nom}</a>)}
       </nav>
