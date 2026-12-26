@@ -24,7 +24,7 @@ export const ateliers = {
 export const contact = {
   telephone: '06 63 27 51 47',
   telephoneLien: '+33663275147',
-  mail: 'fabienne@aupothamois.com',
+  mail: 'aupothamois@gmail.com',
   rue: '21 rue de Guerting',
   ville: '57880 Ham-sous-Varsberg',
   jours: 'Lundi au vendredi',
