@@ -66,7 +66,7 @@ const actuelle = (lien) => (chemin === lien ? 'page' : chemin.startsWith(`${lien
       </div>
       <div class="bas">
         <a class="telephone jaune" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a>
-        <p>{contact.jours}, {contact.heures}</p>
+        <p>{contact.jours}<br />{contact.heures}. {contact.samedi}</p>
       </div>
     </div>
 
@@ -79,14 +79,14 @@ const actuelle = (lien) => (chemin === lien ? 'page' : chemin.startsWith(`${lien
         <a class="telephone jaune" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a><br />
         <a class="mail" href={`mailto:${contact.mail}`}>{contact.mail}</a>
         <div class="rang">
-          <p>{contact.rue}<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a><br />{contact.jours}<br />{contact.heures}</p>
+          <p>{contact.rue}<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a><br />{contact.jours}<br />{contact.heures}<br />{contact.samedi}</p>
           <img src="/logo/logo-blanc.svg" alt="" width="122" height="87" loading="lazy" />
         </div>
       </div>
       <div class="rang ordi">
         <img src="/logo/logo-blanc.svg" alt="" width="164" height="116" loading="lazy" />
         <p>{contact.rue}<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a></p>
-        <p>{contact.jours}, {contact.heures}<br /><a class="mail jaune" href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
+        <p>{contact.jours}, {contact.heures}<br />{contact.samedi}<br /><a class="mail jaune" href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
         <ul class="liens reseaux" role="list">
           <li><a href={contact.facebook}>Facebook</a></li>
           <li><a href={contact.instagram}>Instagram</a></li>

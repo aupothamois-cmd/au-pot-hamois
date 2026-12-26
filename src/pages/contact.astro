@@ -25,7 +25,8 @@ const carte = `https://www.google.com/maps/search/?api=1&query=${encodeURICompon
     <div class="colonne">
       <h2 class="aph-titre" style="--penche:2deg">Trouvez-<br /><em class="jaune">moi !</em></h2>
       <p class="texte">{contact.rue}<br />{contact.ville}<br /><a class="numero" href={`tel:${contact.telephoneLien}`}>{contact.telephone}</a></p>
-      <p class="texte">{contact.jours}, {contact.heures}<br /><a href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
+      <p class="texte">{contact.jours}<br />{contact.heures}<br />{contact.samedi}</p>
+      <p class="texte"><a href={`mailto:${contact.mail}`}>{contact.mail}</a></p>
       <a class="lien" href={carte}>Ouvrir la carte</a>
     </div>
   </Bloc>
