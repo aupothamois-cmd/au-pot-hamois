@@ -3,7 +3,7 @@
 // Tant qu'une information n'est pas connue, laisser [à compléter]. Ne jamais inventer.
 
 export const ateliers = {
-  dates: '[à compléter]',
+  jours: 'Lundi, mercredi, vendredi, et samedi sur demande',
   duree: '4 h',
   groupe: '4 à 5 personnes par séance',
   public: 'Adultes, enfants, débutants',
