@@ -69,7 +69,7 @@ const entreprise = {
     <Piece fichier="pieces/saladier-bleu.webp" alt="Saladier bleu au bord ondulé" ordi={[-90, 620, 640, -2]} />
     <div class="colonne">
       <h2 class="aph-titre">Showroom<br /><em>en vrac.</em></h2>
-      <p class="texte">Ça s’empile, ça se cogne, ça déborde. Servez-vous des yeux.</p>
+      <p class="texte">Allez voir, ça peut vous donner des idées !</p>
     </div>
     <p class="pose aph-etiquette aph-etiquette--petrole tel" style="--x:186;--y:660">Percé exprès.</p>
     <p class="pose aph-etiquette aph-etiquette--petrole ordi" style="--X:400;--Y:780">Saladier. 28 cm,<br />à peu près rond.</p>
@@ -149,6 +149,7 @@ const entreprise = {
   }
   .showroom .texte {
     width: calc(176 * var(--u));
+    text-wrap: balance;
     margin-top: calc(38 * var(--u));
   }
   .voir {
@@ -242,7 +243,7 @@ const entreprise = {
     }
     .showroom .texte {
       width: calc(420 * var(--u));
-      margin-top: calc(12 * var(--u));
+      margin-top: calc(24 * var(--u));
       line-height: 1.35;
     }
     .creations {
