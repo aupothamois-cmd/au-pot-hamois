@@ -14,10 +14,10 @@ export const ateliers = {
   // Grille affichée sur la page Ateliers. Une ligne par tarif, par exemple :
   // { quoi: 'Séance de création', prix: '00 €' },
   tarifs: [
-    { quoi: 'Séance de création', prix: '35 €' },
+    { quoi: 'Séance de création ou d’émaillage', prix: '35 €' },
     { quoi: 'Votre pièce, au poids', prix: '17 € le kilo' },
-    { quoi: 'Émaillage fait par Fabienne, au trempage', prix: '5 €' },
-    { quoi: 'Émaillage fait par Fabienne, au pinceau', prix: '10 €' },
+    { quoi: 'Émaillage au trempage, fait par Fabienne', prix: '5 € la pièce' },
+    { quoi: 'Émaillage au pinceau, fait par Fabienne', prix: '10 € la pièce' },
   ],
   precisionTarifs: 'Votre pièce est pesée. Le prix au kilo comprend la terre, les 2 cuissons et l’émail. Même prix pour les enfants.',
 };
