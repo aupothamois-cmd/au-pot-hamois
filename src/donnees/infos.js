@@ -9,12 +9,13 @@ export const ateliers = {
   public: 'Adultes, enfants, débutants',
 
   // Résumé affiché sur l'accueil.
-  tarif: '35 € la séance, plus votre pièce au poids : 17 € le kilo',
+  tarif: '35 € la séance de création, plus votre pièce au poids : 17 € le kilo',
 
   // Grille affichée sur la page Ateliers. Une ligne par tarif, par exemple :
   // { quoi: 'Séance de création', prix: '00 €' },
   tarifs: [
-    { quoi: 'Séance de création ou d’émaillage', prix: '35 €' },
+    { quoi: 'Séance de création', prix: '35 €' },
+    { quoi: 'Séance d’émaillage, si vous revenez', prix: '25 €' },
     { quoi: 'Votre pièce, au poids', prix: '17 € le kilo' },
     { quoi: 'Émaillage au trempage, fait par Fabienne', prix: '5 € la pièce' },
     { quoi: 'Émaillage au pinceau, fait par Fabienne', prix: '10 € la pièce' },
