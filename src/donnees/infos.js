@@ -16,7 +16,8 @@ export const ateliers = {
   tarifs: [
     { quoi: 'Séance de création', prix: '35 €' },
     { quoi: 'Votre pièce, au poids', prix: '17 € le kilo' },
-    { quoi: 'Émaillage fait par Fabienne', prix: '[à compléter]' },
+    { quoi: 'Émaillage fait par Fabienne, au trempage', prix: '5 €' },
+    { quoi: 'Émaillage fait par Fabienne, au pinceau', prix: '10 €' },
   ],
   precisionTarifs: 'Votre pièce est pesée. Le prix au kilo comprend la terre, les 2 cuissons et l’émail. Même prix pour les enfants.',
 };
