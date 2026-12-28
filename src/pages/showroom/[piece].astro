@@ -33,7 +33,7 @@ const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['
     <Piece fichier={grande} alt={p.description} tel={place(grande, [195, 500, 500, 350], 5)} ordi={place(grande, [350, 520, 860, 580], -6)} vite />
     <p class="pose aph-etiquette aph-etiquette--orange" style="--x:16;--y:655;--X:480;--Y:715">{p.etiquette}</p>
     <div class="colonne">
-      <h1 class="aph-titre">{p.titre[0]}<br /><em>{p.titre[1]}</em></h1>
+      <h1 class:list={['aph-titre', p.titre.some((t) => t.length > 10) && 'long']}>{p.titre[0]}<br /><em>{p.titre[1]}</em></h1>
       <p class="texte phrase">{p.phrase}</p>
       {p.details.length > 0 && (
         <dl class="traits">
@@ -74,6 +74,9 @@ const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['
     --t: 86;
     line-height: 0.85;
   }
+  .fiche .long {
+    --t: 70;
+  }
   .phrase {
     margin-top: calc(430 * var(--u));
     max-width: calc(340 * var(--u));
@@ -110,6 +113,9 @@ const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['
     .fiche .aph-titre {
       --t: 150;
       --penche: 2deg;
+    }
+    .fiche .long {
+      --t: 126;
     }
     .phrase {
       margin-top: calc(35 * var(--u));
