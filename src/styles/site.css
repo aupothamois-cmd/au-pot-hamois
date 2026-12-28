@@ -342,9 +342,6 @@ a.pose.piece img {
   width: 100%;
   height: auto;
 }
-.pose.aph-etiquette {
-  z-index: 3;
-}
 @media (min-width: 900px) {
   .pose {
     left: calc(var(--bord) + var(--X) * var(--u));
