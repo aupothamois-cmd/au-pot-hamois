@@ -30,7 +30,7 @@ const titre2 = p.autrePhoto ? (p.autreTitre ?? ['Sous un', 'autre angle.']) : ['
   fond="citron"
 >
   <Bloc couleur="citron" plat class="fiche">
-    <Piece fichier={grande} alt={p.description} tel={place(grande, [195, 500, 500, 350], 5)} ordi={place(grande, [350, 520, 860, 580], -6)} vite />
+    <Piece fichier={grande} alt={p.description} tel={place(grande, [195, 500, p.entiere ? 360 : 500, 350], 5)} ordi={place(grande, [350, 520, 860, 580], -6)} vite />
     <p class="pose aph-etiquette aph-etiquette--orange" style="--x:16;--y:655;--X:480;--Y:715">{p.etiquette}</p>
     <div class="colonne">
       <h1 class:list={['aph-titre', p.titre.some((t) => t.length > 10) && 'long']}>{p.titre[0]}<br /><em>{p.titre[1]}</em></h1>
